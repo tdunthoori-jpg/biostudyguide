@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IB Biology HL Year 1 - Complete Study Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        
+        .nav-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+            overflow-x: auto;
+            flex-wrap: wrap;
+        }
+        
+        .nav-tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1em;
+            font-weight: 600;
+            color: #495057;
+            transition: all 0.3s;
+            white-space: nowrap;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        .nav-tab:hover {
+            background: #e9ecef;
+        }
+        
+        .nav-tab.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .topic-section {
+            display: none;
+        }
+        
+        .topic-section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .mode-selector {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .mode-btn {
+            padding: 12px 24px;
+            border: 2px solid #667eea;
+            background: white;
+            color: #667eea;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .mode-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .mode-btn.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .flashcard {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            margin: 20px 0;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .flashcard:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transform: scale(1.02);
+        }
+        
+        .flashcard.flipped .flashcard-front {
+            display: none;
+        }
+        
+        .flashcard.flipped .flashcard-back {
+            display: flex;
+        }
+        
+        .flashcard-front, .flashcard-back {
+            width: 100%;
+        }
+        
+        .flashcard-back {
+            display: none;
+        }
+        
+        .flashcard-text {
+            font-size: 1.3em;
+            line-height: 1.6;
+        }
+        
+        .fill-blank {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        .fill-blank p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .fill-blank input {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 5px;
+            padding: 8px 12px;
+            margin: 0 5px;
+            font-size: 1em;
+            min-width: 120px;
+        }
+        
+        .fill-blank input.correct {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+        
+        .fill-blank input.incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+        
+        .check-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        
+        .check-btn:hover {
+            background: #764ba2;
+            transform: scale(1.05);
+        }
+        
+        .practice-question {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        
+        .practice-question h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .option {
+            padding: 15px;
+            margin: 10px 0;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.05em;
+        }
+        
+        .option:hover {
+            background: #f8f9fa;
+            border-color: #667eea;
+        }
+        
+        .option.selected {
+            background: #e7f3ff;
+            border-color: #667eea;
+        }
+        
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            font-weight: 600;
+        }
+        
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        
+        .explanation {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .explanation.show {
+            display: block;
+        }
+        
+        .progress-bar {
+            background: #e9ecef;
+            height: 25px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+        
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            gap: 15px;
+        }
+        
+        .nav-button {
+            padding: 12px 30px;
+            border: none;
+            background: #667eea;
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            flex: 1;
+        }
+        
+        .nav-button:hover:not(:disabled) {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+        
+        .nav-button:disabled {
+            background: #dee2e6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .mode-content {
+            display: none;
+        }
+        
+        .mode-content.active {
+            display: block;
+        }
+
+        .score-display {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 1.4em;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .nav-tab {
+                min-width: 120px;
+                padding: 12px 15px;
+            }
+            
+            .flashcard-text {
+                font-size: 1.1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧬 IB Biology HL Year 1 Final Review 🧬</h1>
+            <p>Complete Study Guide with Active Recall</p>
+        </div>
+        
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTopic('respiration')">Respiration</button>
+            <button class="nav-tab" onclick="showTopic('photosynthesis')">Photosynthesis</button>
+            <button class="nav-tab" onclick="showTopic('dna')">DNA & Proteins</button>
+            <button class="nav-tab" onclick="showTopic('cell')">Cell Structure</button>
+        </div>
+        
+        <div class="content">
+            <!-- RESPIRATION -->
+            <div id="respiration" class="topic-section active">
+                <h2>Cellular Respiration</h2>
+                
+                <div class="mode-selector">
+                    <button class="mode-btn active" onclick="showMode('respiration', 'flashcards')">Flashcards</button>
+                    <button class="mode-btn" onclick="showMode('respiration', 'fillblank')">Fill Blanks</button>
+                    <button class="mode-btn" onclick="showMode('respiration', 'practice')">Quiz</button>
+                </div>
+                
+                <div id="respiration-flashcards" class="mode-content active">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="respiration-fc-progress" style="width: 0%">Card 1 of 12</div>
+                    </div>
+                    <div id="respiration-fc-container"></div>
+                    <div class="nav-buttons">
+                        <button class="nav-button" onclick="prevCard('respiration')">← Previous</button>
+                        <button class="nav-button" onclick="nextCard('respiration')">Next →</button>
+                    </div>
+                </div>
+                
+                <div id="respiration-fillblank" class="mode-content">
+                    <div id="respiration-fb-container"></div>
+                </div>
+                
+                <div id="respiration-practice" class="mode-content">
+                    <div class="score-display" id="respiration-score">Score: 0/8</div>
+                    <div id="respiration-q-container"></div>
+                </div>
+            </div>
+
+            <!-- PHOTOSYNTHESIS -->
+            <div id="photosynthesis" class="topic-section">
+                <h2>Photosynthesis</h2>
+                
+                <div class="mode-selector">
+                    <button class="mode-btn active" onclick="showMode('photosynthesis', 'flashcards')">Flashcards</button>
+                    <button class="mode-btn" onclick="showMode('photosynthesis', 'fillblank')">Fill Blanks</button>
+                    <button class="mode-btn" onclick="showMode('photosynthesis', 'practice')">Quiz</button>
+                </div>
+                
+                <div id="photosynthesis-flashcards" class="mode-content active">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="photosynthesis-fc-progress" style="width: 0%">Card 1 of 12</div>
+                    </div>
+                    <div id="photosynthesis-fc-container"></div>
+                    <div class="nav-buttons">
+                        <button class="nav-button" onclick="prevCard('photosynthesis')">← Previous</button>
+                        <button class="nav-button" onclick="nextCard('photosynthesis')">Next →</button>
+                    </div>
+                </div>
+                
+                <div id="photosynthesis-fillblank" class="mode-content">
+                    <div id="photosynthesis-fb-container"></div>
+                </div>
+                
+                <div id="photosynthesis-practice" class="mode-content">
+                    <div class="score-display" id="photosynthesis-score">Score: 0/8</div>
+                    <div id="photosynthesis-q-container"></div>
+                </div>
+            </div>
+
+            <!-- DNA -->
+            <div id="dna" class="topic-section">
+                <h2>DNA Replication & Protein Synthesis</h2>
+                
+                <div class="mode-selector">
+                    <button class="mode-btn active" onclick="showMode('dna', 'flashcards')">Flashcards</button>
+                    <button class="mode-btn" onclick="showMode('dna', 'fillblank')">Fill Blanks</button>
+                    <button class="mode-btn" onclick="showMode('dna', 'practice')">Quiz</button>
+                </div>
+                
+                <div id="dna-flashcards" class="mode-content active">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="dna-fc-progress" style="width: 0%">Card 1 of 12</div>
+                    </div>
+                    <div id="dna-fc-container"></div>
+                    <div class="nav-buttons">
+                        <button class="nav-button" onclick="prevCard('dna')">← Previous</button>
+                        <button class="nav-button" onclick="nextCard('dna')">Next →</button>
+                    </div>
+                </div>
+                
+                <div id="dna-fillblank" class="mode-content">
+                    <div id="dna-fb-container"></div>
+                </div>
+                
+                <div id="dna-practice" class="mode-content">
+                    <div class="score-display" id="dna-score">Score: 0/8</div>
+                    <div id="dna-q-container"></div>
+                </div>
+            </div>
+
+            <!-- CELL -->
+            <div id="cell" class="topic-section">
+                <h2>Cell Structure & Membranes</h2>
+                
+                <div class="mode-selector">
+                    <button class="mode-btn active" onclick="showMode('cell', 'flashcards')">Flashcards</button>
+                    <button class="mode-btn" onclick="showMode('cell', 'fillblank')">Fill Blanks</button>
+                    <button class="mode-btn" onclick="showMode('cell', 'practice')">Quiz</button>
+                </div>
+                
+                <div id="cell-flashcards" class="mode-content active">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="cell-fc-progress" style="width: 0%">Card 1 of 12</div>
+                    </div>
+                    <div id="cell-fc-container"></div>
+                    <div class="nav-buttons">
+                        <button class="nav-button" onclick="prevCard('cell')">← Previous</button>
+                        <button class="nav-button" onclick="nextCard('cell')">Next →</button>
+                    </div>
+                </div>
+                
+                <div id="cell-fillblank" class="mode-content">
+                    <div id="cell-fb-container"></div>
+                </div>
+                
+                <div id="cell-practice" class="mode-content">
+                    <div class="score-display" id="cell-score">Score: 0/8</div>
+                    <div id="cell-q-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data structures
+        const flashcards = {
+            respiration: [
+                {q: "What is ATP and its structure?", a: "Adenosine Triphosphate: RNA nucleotide with adenine, ribose sugar, and 3 phosphate groups. Universal energy currency."},
+                {q: "Aerobic vs Anaerobic respiration?", a: "Aerobic: O2, mitochondria, 36-38 ATP, CO2+H2O waste. Anaerobic: no O2, cytoplasm only, 2 ATP, lactate/ethanol waste."},
+                {q: "Role of NAD in respiration?", a: "Coenzyme electron carrier. Oxidizes molecules, becomes reduced (NAD→NADH). Carries H+ for oxidative phosphorylation."},
+                {q: "Three phases of glycolysis?", a: "1. Phosphorylation (2 ATP used). 2. Lysis (splits to 2 G3P). 3. Dehydrogenation/oxidation (2 NADH, 4 ATP made)."},
+                {q: "What is the Link Reaction?", a: "Pyruvate→mitochondrial matrix. Oxidative decarboxylation: CO2 removed, H to NAD. Forms 2-carbon acetate + CoA = Acetyl CoA."},
+                {q: "Krebs Cycle products per glucose?", a: "2 ATP, 6 NADH, 2 FADH2, 4 CO2. Occurs twice per glucose (once per Acetyl CoA)."},
+                {q: "Where is Electron Transport Chain?", a: "Inner mitochondrial membrane. NADH/FADH2 donate electrons through protein complexes, pumping H+ to intermembrane space."},
+                {q: "Explain chemiosmosis", a: "H+ flow down gradient through ATP synthase (rotates like turbine), phosphorylates ADP→ATP. ~3 H+ per ATP."},
+                {q: "Role of oxygen in respiration?", a: "Final electron acceptor in ETC. O2 accepts 4e- and 4H+ →2H2O. Without O2: ETC stops, NAD/FAD can't regenerate."},
+                {q: "NAD regeneration: humans vs yeast?", a: "Humans: pyruvate→lactate using NADH (lactic acid fermentation). Yeast: pyruvate→ethanal→ethanol using NADH (alcohol fermentation)."},
+                {q: "Why do lipids produce more ATP?", a: "More hydrogen atoms→more NAD reduced→larger proton gradient→more ATP via chemiosmosis. But require more O2."},
+                {q: "How does respirometer work?", a: "Measures O2 consumption. CO2 absorber added. Bubble/water level movement indicates O2 use rate. Rate = volume/time."}
+            ],
+            photosynthesis: [
+                {q: "Photosynthesis equation?", a: "6H2O + 6CO2 + Light → C6H12O6 + 6O2. Light energy converted to chemical energy in glucose."},
+                {q: "What is photolysis?", a: "Splitting water by light in PSII. Photon energy splits H2O→2H+ + 2e- + ½O2. In thylakoids."},
+                {q: "Two types of photosystems?", a: "PSI: absorbs 700nm (P700). PSII: absorbs 680nm (P680). Both in thylakoid membranes with chlorophyll clusters."},
+                {q: "Cyclic vs non-cyclic photophosphorylation?", a: "Cyclic: electrons from PSI return to PSI, only ATP. Non-cyclic: PSII→PSI→NADP+, produces ATP and NADPH."},
+                {q: "Proton gradient in photosynthesis?", a: "H+ pumped from stroma into thylakoid lumen via ETC. Photolysis adds H+ to lumen. High in lumen, low in stroma."},
+                {q: "Role of Rubisco?", a: "Ribulose-1,5-bisphosphate carboxylase. Catalyzes carbon fixation: CO2 + RuBP (5C) →2 GP (3C). Most abundant enzyme on Earth."},
+                {q: "Three stages of Calvin Cycle?", a: "1. Fixation: CO2+RuBP→2 GP (Rubisco). 2. Reduction: GP+ATP+NADPH→G3P. 3. Regeneration: 5 G3P+ATP→3 RuBP."},
+                {q: "Why 6 CO2 for 1 glucose?", a: "Each turn fixes 1 CO2→2 G3P (3C). 10 of 12 G3P regenerate RuBP. Only 2 G3P make 1 glucose (6C)."},
+                {q: "Light-dependent vs independent?", a: "Dependent: thylakoids, need light, make ATP/NADPH, release O2. Independent: stroma, use ATP/NADPH, fix CO2→glucose."},
+                {q: "How are they connected?", a: "Light-dependent produces ATP/NADPH for Calvin. Calvin produces ADP/NADP+ for light-dependent. Interdependent."},
+                {q: "Main photosynthetic pigments?", a: "Chlorophyll a (blue-green), b (yellow-green), Xanthophyll (yellow), Carotene (orange). Absorb red/blue, reflect green."},
+                {q: "Three limiting factors?", a: "Light intensity, CO2 concentration, temperature. Only one limits at a time (lowest relative to optimum)."}
+            ],
+            dna: [
+                {q: "Semi-conservative replication?", a: "Each new DNA has one original strand and one newly synthesized strand. Parent strands serve as templates."},
+                {q: "Helicase vs DNA polymerase?", a: "Helicase: breaks H-bonds, unzips DNA. DNA pol III: adds nucleotides 5'→3', bonds phosphate to sugar. DNA pol I: replaces RNA primers."},
+                {q: "Leading vs lagging strand?", a: "Leading: continuous 5'→3'. Lagging: discontinuous Okazaki fragments (also 5'→3') as fork opens."},
+                {q: "PCR key components?", a: "Heat (separates strands), primers (signal start), free nucleotides, Taq polymerase (heat-resistant). Amplifies DNA."},
+                {q: "Gel electrophoresis principle?", a: "Separates DNA by size. DNA (negative) moves to positive electrode through gel pores. Shorter strands travel farther."},
+                {q: "What is transcription?", a: "DNA template→RNA synthesis. RNA polymerase separates strands, adds RNA nucleotides (A-U pairing), creates mRNA. In nucleus."},
+                {q: "Post-transcriptional modification?", a: "Introns removed, exons spliced, 5' cap added, poly-A tail (3'). Creates mature mRNA. Allows alternative splicing."},
+                {q: "What is translation?", a: "mRNA→polypeptide at ribosomes (cytoplasm). tRNA brings amino acids, anticodon-codon pairing. Ribosome forms peptide bonds."},
+                {q: "Codons and degeneracy?", a: "Codon: 3 bases coding for amino acid. Degeneracy: multiple codons per amino acid. Reduces mutation impact. Start (AUG), stop (UAA/UAG/UGA)."},
+                {q: "Three ribosome sites?", a: "A site: tRNA binding, peptide bond forms. P site: holds growing chain. E site: tRNA exit. Moves 5'→3' on mRNA."},
+                {q: "Role of DNA ligase?", a: "Connects Okazaki fragments by joining sugar-phosphate backbones. Seals nicks in DNA backbone."},
+                {q: "Function of proteasomes?", a: "Break down damaged/unneeded proteins into short polypeptides→amino acids. Recycles for new proteins. Uses ATP."}
+            ],
+            cell: [
+                {q: "Three Cell Theory principles?", a: "1. All living things are cells. 2. Cells are basic unit of life. 3. Cells arise from pre-existing cells (Virchow)."},
+                {q: "Light vs electron microscopes?", a: "Light: light, 2000x max, living cells. Electron (SEM/TEM): electrons, 100,000x, dead, ultrastructure. TEM: internal. SEM: surface."},
+                {q: "Prokaryotes vs eukaryotes?", a: "Pro: no nucleus, no organelles, smaller (1-5μm), binary fission. Eu: nucleus, organelles, larger (10-100μm), mitosis/meiosis, compartmentalization."},
+                {q: "Nucleus structure/function?", a: "Double membrane with pores. Stores chromosomes (DNA). Nucleolus makes rRNA. mRNA exits through pores. Controls cell."},
+                {q: "Mitochondria structure?", a: "Double membrane. Smooth outer, folded inner (cristae for SA). Matrix inside. Aerobic respiration, ATP production. ETC on cristae."},
+                {q: "Rough ER vs Smooth ER?", a: "Rough: ribosomes on cisternae, makes export proteins, near nucleus. Smooth: no ribosomes, lipid synthesis, detoxification."},
+                {q: "Golgi apparatus function?", a: "Modifies rER proteins, packages in vesicles for secretion. Flattened cisternae (curved, shorter than rER). Near plasma membrane."},
+                {q: "Lysosome functions?", a: "Single membrane with digestive enzymes. Break down food, destroy damaged organelles (autophagy), cell death (apoptosis). From Golgi vesicles."},
+                {q: "Fluid mosaic model?", a: "Phospholipid bilayer + embedded proteins (mosaic). Fluid: phospholipids move laterally. Integral (embedded), peripheral (surface). Singer-Nicolson 1972."},
+                {q: "Amphipathic phospholipids?", a: "Both hydrophilic and hydrophobic. Polar phosphate head (water-loving), non-polar lipid tails (water-fearing). Self-organize in water."},
+                {q: "TRACIE functions?", a: "Transport, Receptors, Anchorage, Cell recognition, Intercellular joining, Enzymatic activity."},
+                {q: "Endosymbiotic theory?", a: "Mitochondria/chloroplasts from engulfed bacteria. Aerobic proteobacterium→mitochondria. Photosynthetic cyanobacterium→chloroplasts. Evidence: own DNA/ribosomes, double membrane."}
+            ]
+        };
+
+        const fillBlanks = {
+            respiration: [
+                {text: "ATP stands for # and consists of a # sugar, adenine base, and # phosphate groups.", answers: ["adenosine triphosphate", "ribose", "three"]},
+                {text: "Glycolysis occurs in the # and produces # pyruvate molecules with a net of # ATP.", answers: ["cytoplasm", "two", "two"]},
+                {text: "The Krebs cycle occurs in the mitochondrial #, while the ETC is in the inner mitochondrial #.", answers: ["matrix", "membrane"]},
+                {text: "In the Link Reaction, pyruvate undergoes # producing Acetyl CoA and releasing #.", answers: ["oxidative decarboxylation", "carbon dioxide"]},
+                {text: "Oxygen acts as the final # in the ETC, combining with electrons and protons to form #.", answers: ["electron acceptor", "water"]},
+                {text: "Anaerobic respiration in yeast produces # and CO2, called #.", answers: ["ethanol", "alcohol fermentation"]},
+                {text: "# uses proton flow through chemiosmosis to phosphorylate # into ATP.", answers: ["atp synthase", "adp"]},
+                {text: "# and # are coenzymes that act as # in cellular respiration.", answers: ["nad", "fad", "electron carriers"]}
+            ],
+            photosynthesis: [
+                {text: "Photosynthesis converts # energy to # energy stored in glucose.", answers: ["light", "chemical"]},
+                {text: "Light-dependent reactions occur in #, while Calvin cycle occurs in #.", answers: ["thylakoids", "stroma"]},
+                {text: "Photosystem II absorbs # nm light, while Photosystem I absorbs # nm light.", answers: ["680", "700"]},
+                {text: "During photolysis, water splits into #, protons, and # which replace those lost by chlorophyll.", answers: ["oxygen", "electrons"]},
+                {text: "The enzyme # catalyzes the fixation of # with RuBP in the Calvin cycle.", answers: ["rubisco", "carbon dioxide"]},
+                {text: "For every 6 CO2 fixed, Calvin cycle produces # G3P molecules, but only # can be used for glucose.", answers: ["twelve", "two"]},
+                {text: "NADP+ accepts electrons and protons to become reduced #, used in the #.", answers: ["nadph", "calvin cycle"]},
+                {text: "Chlorophyll a and b absorb # and # light wavelengths and reflect # light.", answers: ["red", "blue", "green"]}
+            ],
+            dna: [
+                {text: "DNA replication is # because each new DNA has one # strand and one # strand.", answers: ["semi-conservative", "original", "new"]},
+                {text: "# breaks hydrogen bonds to unzip DNA, while # adds new nucleotides in the # direction.", answers: ["helicase", "dna polymerase", "5' to 3'"]},
+                {text: "In PCR, # is used instead of regular DNA polymerase because it is #.", answers: ["taq polymerase", "heat tolerant"]},
+                {text: "During transcription, # separates DNA strands and creates # using the antisense strand.", answers: ["rna polymerase", "mrna"]},
+                {text: "In eukaryotes, # are removed and # are spliced together to form mature mRNA.", answers: ["introns", "exons"]},
+                {text: "A # is a sequence of # bases on mRNA that codes for one amino acid.", answers: ["codon", "three"]},
+                {text: "The # on tRNA pairs with the codon on mRNA, bringing the correct # to the ribosome.", answers: ["anticodon", "amino acid"]},
+                {text: "# connects Okazaki fragments on the lagging strand by joining the sugar-phosphate #.", answers: ["dna ligase", "backbone"]}
+            ],
+            cell: [
+                {text: "Cell Theory states all cells arise from #, cells are the basic unit of #, and all living things are made of #.", answers: ["pre-existing cells", "life", "cells"]},
+                {text: "Electron microscopes can magnify up to #x, while light microscopes max at #x.", answers: ["100000", "2000"]},
+                {text: "Prokaryotes have no # or membrane-bound organelles, while eukaryotes have both.", answers: ["nucleus"]},
+                {text: "The # has a double membrane with pores and stores # in the form of chromosomes.", answers: ["nucleus", "dna"]},
+                {text: "Mitochondria have a # outer membrane and a folded # membrane called cristae.", answers: ["smooth", "inner"]},
+                {text: "# ER has ribosomes and makes proteins for export, while # ER synthesizes lipids.", answers: ["rough", "smooth"]},
+                {text: "Phospholipids are # meaning they have a hydrophilic # and hydrophobic #.", answers: ["amphipathic", "head", "tails"]},
+                {text: "# theory explains that mitochondria originated from engulfed # bacteria.", answers: ["endosymbiotic", "aerobic"]}
+            ]
+        };
+
+        const quizzes = {
+            respiration: [
+                {q: "Net ATP yield from glycolysis?", opts: ["4 ATP", "2 ATP ✓", "6 ATP", "0 ATP"], ans: 1, exp: "Glycolysis produces 4 ATP but uses 2 ATP, net gain = 2 ATP."},
+                {q: "Without oxygen, Krebs cycle...", opts: ["Continues normally", "Stops (no NAD/FAD regeneration) ✓", "Speeds up", "Only first step affected"], ans: 1, exp: "No O2 → ETC stops → NAD/FAD can't regenerate → Krebs stops."},
+                {q: "Where: Glycolysis, Link, Krebs?", opts: ["Cytoplasm, Matrix, Matrix ✓", "Cytoplasm, Space, Matrix", "Matrix, Matrix, Membrane", "Cytoplasm, Matrix, Space"], ans: 0, exp: "Glycolysis: cytoplasm. Link & Krebs: matrix. ETC: inner membrane."},
+                {q: "CO2 released per glucose?", opts: ["2", "4", "6 ✓", "8"], ans: 2, exp: "2 from Link (1 per pyruvate) + 4 from Krebs (2 per turn × 2 turns) = 6 CO2."},
+                {q: "Primary purpose of anaerobic respiration?", opts: ["Make lots of ATP", "Regenerate NAD+ for glycolysis ✓", "Produce ethanol", "Eliminate lactate"], ans: 1, exp: "Regenerates NAD+ from NADH so glycolysis can continue producing ATP."},
+                {q: "Which enters ETC at 2nd complex?", opts: ["NADH", "FADH2 ✓", "ATP", "Oxygen"], ans: 1, exp: "FADH2 enters at 2nd complex. NADH enters at 1st. FADH2 produces less ATP."},
+                {q: "Role of coenzyme A?", opts: ["Carries electrons to ETC", "Transfers acetate to Krebs ✓", "Pumps protons", "Synthesizes ATP"], ans: 1, exp: "CoA binds acetate from Link Reaction → Acetyl CoA enters Krebs cycle."},
+                {q: "Why are cristae folded?", opts: ["Increase SA for ETC ✓", "Store more ATP", "Separate matrix from cytoplasm", "Allow CO2 to escape"], ans: 0, exp: "Cristae increase surface area for ETC proteins and ATP synthase → more ATP."}
+            ],
+            photosynthesis: [
+                {q: "Source of O2 in photosynthesis?", opts: ["Carbon dioxide", "Water (photolysis) ✓", "Glucose", "ATP"], ans: 1, exp: "O2 comes from photolysis of H2O in PSII. Water splits into O2, H+, e-."},
+                {q: "Primary function of light-dependent?", opts: ["Produce glucose", "Produce ATP and NADPH ✓", "Fix CO2", "Regenerate RuBP"], ans: 1, exp: "Light-dependent makes ATP and NADPH (energy + reducing power) for Calvin."},
+                {q: "Non-cyclic electron path?", opts: ["H2O→PSII→ETC→PSI→NADP+ ✓", "NADPH→PSI→PSII→H2O", "PSII→PSI→PSII", "PSI→ETC→PSI"], ans: 0, exp: "Electrons: water → PSII → ETC (makes ATP) → PSI → NADP+ → NADPH."},
+                {q: "Immediate product of CO2 fixation?", opts: ["Glucose", "RuBP", "Glycerate 3-phosphate (GP) ✓", "Triose phosphate"], ans: 2, exp: "CO2 + RuBP → unstable 6C → immediately splits into two 3C GP molecules."},
+                {q: "Why multiple pigments?", opts: ["Absorb wider wavelengths ✓", "Look colorful", "Produce more O2", "Reduce photolysis"], ans: 0, exp: "Accessory pigments absorb different wavelengths, transfer energy to chlorophyll a."},
+                {q: "Most G3P is used for?", opts: ["Convert to glucose", "Regenerate RuBP ✓", "Broken down for energy", "Released from plant"], ans: 1, exp: "12 G3P from 6 CO2: 10 regenerate RuBP, only 2 can make glucose."},
+                {q: "How ATP synthase produces ATP?", opts: ["Breaking glucose", "Proton gradient rotation + phosphorylation ✓", "Absorbing light", "Oxidizing NADPH"], ans: 1, exp: "H+ flow through ATP synthase → rotates → phosphorylates ADP → ATP."},
+                {q: "Major Rubisco limitation?", opts: ["Denatures easily", "Works slowly + O2 inhibited ✓", "Requires too much ATP", "Only active in dark"], ans: 1, exp: "Rubisco is slow and competitively inhibited by O2. Plants compensate with large amounts."}
+            ],
+            dna: [
+                {q: "Why semi-conservative?", opts: ["Only half DNA replicated", "Each new DNA has 1 old + 1 new strand ✓", "Half nucleotides conserved", "Only sense strand copied"], ans: 1, exp: "Each parent strand serves as template. Result: 2 DNA with 1 original + 1 new."},
+                {q: "Why Okazaki fragments?", opts: ["DNA pol too slow", "DNA pol only works 5'→3' on lagging ✓", "Leading strand needs them", "Prevent mutations"], ans: 1, exp: "DNA pol only 5'→3'. On lagging (3'→5'), synthesis in short backward segments."},
+                {q: "Taq polymerase advantage in PCR?", opts: ["Faster than normal", "Heat-stable (doesn't denature) ✓", "Works without primers", "More accurate"], ans: 1, exp: "Taq is heat-tolerant. PCR uses high heat to separate strands, needs heat-stable enzyme."},
+                {q: "Gel electrophoresis: farthest fragments?", opts: ["Shortest ✓", "Longest", "Most positive", "Most negative"], ans: 0, exp: "Shorter DNA moves easier through gel pores → travels farther to positive electrode."},
+                {q: "Prokaryotes vs eukaryotes transcription?", opts: ["Eukaryotes have post-transcriptional modification ✓", "Prokaryotes use RNA pol", "Eukaryotes produce tRNA", "Prokaryotes have introns"], ans: 0, exp: "Eukaryotes separate transcription/translation, allow mRNA modification. Prokaryotes: simultaneous, no modification."},
+                {q: "Alternative splicing importance?", opts: ["Corrects DNA mutations", "One gene → multiple protein versions ✓", "Speeds up translation", "Prevents intron transcription"], ans: 1, exp: "Removes different introns/exons → different mRNA from same gene → protein diversity."},
+                {q: "Initial tRNA binding site?", opts: ["A site ✓", "P site", "E site", "Start codon only"], ans: 0, exp: "A (aminoacyl) site for incoming tRNA. After peptide bond: P site → E site → exit."},
+                {q: "Genetic code degeneracy?", opts: ["Some amino acids no codons", "Multiple codons per amino acid ✓", "Some codons multiple amino acids", "Stop codons code amino acids"], ans: 1, exp: "Degeneracy = redundancy. Multiple codon combinations for same amino acid. Reduces mutation impact."}
+            ],
+            cell: [
+                {q: "Three Cell Theory principles?", opts: ["All life is cells, cells are basic unit, cells from cells ✓", "Cells have DNA, cells divide, cells evolve", "Cells respire, cells grow, cells reproduce", "Cells have nucleus, cells have organelles, cells have membranes"], ans: 0, exp: "Schleiden, Schwann: cells are units of life. Virchow: cells from pre-existing cells."},
+                {q: "Electron microscope max magnification?", opts: ["2,000x", "10,000x", "100,000x ✓", "1,000,000x"], ans: 2, exp: "Electron microscopes up to 100,000x. Light microscopes max 2,000x."},
+                {q: "Key prokaryote difference?", opts: ["Larger size", "No nucleus or organelles ✓", "Have mitochondria", "Use mitosis"], ans: 1, exp: "Prokaryotes: no nucleus, no membrane organelles. Eukaryotes: nucleus, organelles."},
+                {q: "Nucleus main function?", opts: ["Produce ATP", "Store DNA and control cell ✓", "Synthesize proteins", "Break down waste"], ans: 1, exp: "Double membrane with pores. Stores chromosomes. Controls cell activities via gene expression."},
+                {q: "Cristae purpose?", opts: ["Store ATP", "Increase SA for ETC ✓", "Separate compartments", "Contain DNA"], ans: 1, exp: "Cristae (folded inner membrane) increase surface area for ETC and ATP production."},
+                {q: "Rough ER function?", opts: ["Lipid synthesis", "Export protein synthesis ✓", "ATP production", "DNA storage"], ans: 1, exp: "Ribosomes on cisternae make proteins for secretion. Proteins go to Golgi for modification."},
+                {q: "Fluid mosaic model components?", opts: ["Only phospholipids", "Phospholipid bilayer + proteins ✓", "Only proteins", "Carbohydrates only"], ans: 1, exp: "Phospholipid bilayer (fluid) with embedded/surface proteins (mosaic). Singer-Nicolson 1972."},
+                {q: "Endosymbiotic theory evidence?", opts: ["Organelles have nuclei", "Mitochondria/chloroplasts have own DNA/ribosomes ✓", "All cells have mitochondria", "Organelles are very large"], ans: 1, exp: "Mitochondria/chloroplasts: own DNA, ribosomes, double membrane → from engulfed bacteria."}
+            ]
+        };
+
+        // State management
+        let currentCard = {respiration: 0, photosynthesis: 0, dna: 0, cell: 0};
+        let scores = {respiration: 0, photosynthesis: 0, dna: 0, cell: 0};
+        let answered = {respiration: [], photosynthesis: [], dna: [], cell: []};
+
+        function showTopic(topic) {
+            document.querySelectorAll('.topic-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(topic).classList.add('active');
+            event.target.classList.add('active');
+            loadContent(topic);
+        }
+
+        function showMode(topic, mode) {
+            document.querySelectorAll(`#${topic} .mode-btn`).forEach(b => b.classList.remove('active'));
+            document.querySelectorAll(`#${topic} .mode-content`).forEach(c => c.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById(`${topic}-${mode}`).classList.add('active');
+        }
+
+        function loadContent(topic) {
+            loadFlashcards(topic);
+            loadFillBlanks(topic);
+            loadQuiz(topic);
+        }
+
+        function loadFlashcards(topic) {
+            const container = document.getElementById(`${topic}-fc-container`);
+            const cards = flashcards[topic];
+            const idx = currentCard[topic];
+            
+            container.innerHTML = `
+                <div class="flashcard" onclick="this.classList.toggle('flipped')">
+                    <div class="flashcard-front">
+                        <div class="flashcard-text">${cards[idx].q}</div>
+                    </div>
+                    <div class="flashcard-back">
+                        <div class="flashcard-text">${cards[idx].a}</div>
+                    </div>
+                </div>
+            `;
+            
+            updateProgress(topic);
+        }
+
+        function updateProgress(topic) {
+            const total = flashcards[topic].length;
+            const current = currentCard[topic] + 1;
+            const pct = (current / total) * 100;
+            document.getElementById(`${topic}-fc-progress`).style.width = pct + '%';
+            document.getElementById(`${topic}-fc-progress`).textContent = `Card ${current} of ${total}`;
+        }
+
+        function nextCard(topic) {
+            const total = flashcards[topic].length;
+            if (currentCard[topic] < total - 1) {
+                currentCard[topic]++;
+                loadFlashcards(topic);
+            }
+        }
+
+        function prevCard(topic) {
+            if (currentCard[topic] > 0) {
+                currentCard[topic]--;
+                loadFlashcards(topic);
+            }
+        }
+
+        function loadFillBlanks(topic) {
+            const container = document.getElementById(`${topic}-fb-container`);
+            const blanks = fillBlanks[topic];
+            
+            container.innerHTML = blanks.map((item, idx) => {
+                const parts = item.text.split('#');
+                let html = '<div class="fill-blank"><p>';
+                
+                for (let i = 0; i < parts.length - 1; i++) {
+                    html += parts[i];
+                    html += `<input type="text" id="${topic}-fb-${idx}-${i}" data-answer="${item.answers[i]}">`;
+                }
+                html += parts[parts.length - 1];
+                html += `</p><button class="check-btn" onclick="checkFillBlank('${topic}', ${idx})">Check Answer</button></div>`;
+                
+                return html;
+            }).join('');
+        }
+
+        function checkFillBlank(topic, idx) {
+            const item = fillBlanks[topic][idx];
+            let allCorrect = true;
+            
+            item.answers.forEach((ans, i) => {
+                const input = document.getElementById(`${topic}-fb-${idx}-${i}`);
+                const userAns = input.value.trim().toLowerCase();
+                const correctAns = ans.toLowerCase();
+                
+                if (userAns === correctAns || userAns.replace(/\s+/g, '') === correctAns.replace(/\s+/g, '')) {
+                    input.classList.remove('incorrect');
+                    input.classList.add('correct');
+                } else {
+                    input.classList.remove('correct');
+                    input.classList.add('incorrect');
+                    allCorrect = false;
+                }
+            });
+            
+            if (allCorrect) {
+                setTimeout(() => alert('✓ Perfect!'), 100);
+            }
+        }
+
+        function loadQuiz(topic) {
+            const container = document.getElementById(`${topic}-q-container`);
+            const quiz = quizzes[topic];
+            
+            container.innerHTML = quiz.map((item, idx) => `
+                <div class="practice-question">
+                    <h3>${idx + 1}. ${item.q}</h3>
+                    ${item.opts.map((opt, oi) => `
+                        <div class="option" onclick="selectAnswer('${topic}', ${idx}, ${oi})">${opt}</div>
+                    `).join('')}
+                    <div class="explanation" id="${topic}-exp-${idx}">${item.exp}</div>
+                </div>
+            `).join('');
+            
+            updateScore(topic);
+        }
+
+        function selectAnswer(topic, qIdx, optIdx) {
+            if (answered[topic].includes(qIdx)) return;
+            
+            const question = document.querySelectorAll(`#${topic}-q-container .practice-question`)[qIdx];
+            const options = question.querySelectorAll('.option');
+            const correct = quizzes[topic][qIdx].ans;
+            
+            options.forEach((opt, i) => {
+                opt.style.pointerEvents = 'none';
+                if (i === correct) opt.classList.add('correct');
+                if (i === optIdx && i !== correct) opt.classList.add('incorrect');
+            });
+            
+            question.querySelector('.explanation').classList.add('show');
+            answered[topic].push(qIdx);
+            
+            if (optIdx === correct) {
+                scores[topic]++;
+                updateScore(topic);
+            }
+        }
+
+        function updateScore(topic) {
+            const total = quizzes[topic].length;
+            document.getElementById(`${topic}-score`).textContent = `Score: ${scores[topic]}/${total}`;
+        }
+
+        // Initialize
+        window.onload = () => {
+            loadContent('respiration');
+        };
+    </script>
+</body>
+</html>
